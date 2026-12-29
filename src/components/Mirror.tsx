@@ -5,7 +5,7 @@ import { url } from '../lib/paths'
 import { Container, Lamp, Readout, Section } from '../ui/primitives'
 
 /* The real pipeline, named in the order it actually runs. */
-const PIPELINE = ['MediaProjection', 'MediaCodec H.264', 'LAN WebSocket', 'WebCodecs', 'canvas']
+const PIPELINE = ['MediaProjection', 'MediaCodec H.264', 'LAN WebSocket', 'VideoToolbox', 'Mac window']
 
 export function Mirror() {
   return (
@@ -31,15 +31,16 @@ export function Mirror() {
 
             <motion.p variants={settle} className="measure mt-6 text-fg-2">
               The phone encodes its screen with MediaProjection and MediaCodec; the Mac decodes it
-              with WebCodecs and paints it to a canvas. Tap, swipe, scroll, type and press the nav
+              in hardware with VideoToolbox. Tap, swipe, scroll, type and press the nav
               bar — every input is injected back through the accessibility service. It pops out
               into a phone-shaped, always-on-top window that sits beside your work.
             </motion.p>
 
             <motion.p variants={settle} className="measure mt-4 text-fg-2">
               Grant <span className="text-fg">Display over other apps</span> once and Auto Mirror
-              skips the per-session tap on the phone entirely. Desktop mode mirrors a virtual
-              display instead, so the phone itself stays usable while you work on the Mac.
+              opens Android's capture prompt directly, with no notification to tap first. Desktop
+              mode mirrors a virtual display instead, so the phone itself stays usable; that mode
+              uses ADB.
             </motion.p>
 
             <motion.div variants={settle} className="mt-9">
@@ -77,7 +78,7 @@ export function Mirror() {
               label="Screen recording: DroidDock asks the phone to approve capture, then the mirror window opens and shows the live Android home screen"
             />
             <p className="readout mt-4 text-[9px] text-fg-4">
-              Recorded on a MacBook Air M1 · Galaxy S21 FE · no ADB, no scrcpy
+              Recorded with an earlier version · MacBook Air M1 · Galaxy S21 FE · no ADB, no scrcpy
             </p>
           </motion.div>
         </div>

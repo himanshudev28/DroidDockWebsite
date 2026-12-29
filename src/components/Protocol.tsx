@@ -5,8 +5,8 @@ import { Container, Heading, Lamp, Readout, Section } from '../ui/primitives'
 
 const MAC = {
   label: 'Mac',
-  sub: 'Tauri 2 · Rust + React',
-  parts: ['React UI', `WebSocket server :${RELEASE.port}`, 'ADB — optional fallback'],
+  sub: 'SwiftUI · Rust core',
+  parts: ['SwiftUI app', `WebSocket server :${RELEASE.port}`, 'ADB — optional fallback'],
 }
 
 const PHONE = {
@@ -33,10 +33,10 @@ const LANES = [
 ]
 
 const FACTS = [
-  { k: 'Transport', v: 'WebSocket over your LAN' },
+  { k: 'Transport', v: 'WebSocket over TLS, on your LAN' },
   { k: 'Auth', v: 'Pairing token, exchanged by QR' },
   { k: 'Discovery', v: 'mDNS, plus remembered IPs' },
-  { k: 'Leaves your network', v: 'Nothing' },
+  { k: 'Leaves your network', v: 'None of your phone data' },
 ]
 
 export function Protocol() {

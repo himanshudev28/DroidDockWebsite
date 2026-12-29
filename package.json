@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen-html.mjs && tsc -b --noEmit && vite build",
+    "build": "node scripts/gen-html.mjs && tsc -b --noEmit && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "html": "node scripts/gen-html.mjs"

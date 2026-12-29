@@ -6,7 +6,7 @@ import { Container, Lamp, Readout, Section } from '../ui/primitives'
 type Clip = { id: number; text: string }
 
 const SEED: Clip[] = [
-  { id: 0, text: 'https://tauri.app/v2/guides/' },
+  { id: 0, text: 'https://developer.android.com/' },
   { id: -1, text: '2FA 481 902' },
   { id: -2, text: 'himanshu@example.com' },
 ]

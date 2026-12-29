@@ -70,7 +70,8 @@ const PERMISSIONS = [
   ['SMS · Contacts · Calls', 'Messages, the contact list, and caller ID on incoming calls'],
   ['All-files access', 'The file browser and two-way transfer'],
   ['Accessibility service', 'Automatic phone → Mac clipboard, and every Mac-side tap, swipe and nav press'],
-  ['Display over other apps', 'Auto Mirror — starts capture with no per-session tap'],
+  ['Display over other apps', 'Auto Mirror — opens the capture prompt directly, with no notification to tap'],
+  ['Camera · Microphone', 'Scanning the pairing QR, the phone camera feed, and phone audio on the Mac'],
   ['Battery — Unrestricted', 'Keeps the link alive while the screen is off'],
 ]
 

@@ -4,7 +4,7 @@ import { ROUTES } from '../lib/paths'
 import { Container, Section } from '../ui/primitives'
 import { PageIntro } from './PageIntro'
 
-const UPDATED = '6 September 2026'
+const UPDATED = '29 December 2026'
 
 export function TermsPage() {
   return (
@@ -33,38 +33,31 @@ export function TermsPage() {
               <a href={ROUTES.docs}>the documentation</a> and grant only what you want.
             </p>
 
-            <h2>Licence status</h2>
+            <h2>Licence</h2>
             <p>
-              The source is public at{' '}
-              <a href={RELEASE.repo} target="_blank" rel="noreferrer noopener">
-                github.com/himanshudev28/MacDroid
+              DroidDock is open source under the{' '}
+              <a
+                href="https://github.com/himanshudev28/MacDroid/blob/main/LICENSE"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                MIT Licence
               </a>
-              .{' '}
-              <strong>
-                The repository does not currently include a LICENSE file, so no licence is
-                granted and the author retains all rights by default.
-              </strong>{' '}
-              You are welcome to read the code, build it for your own use, and open issues or pull
-              requests. Redistribution, modification or reuse in another project needs the
-              author's permission until an explicit open-source licence is added to the
-              repository.
-            </p>
-            <p>
-              If you are reading this after a licence has been added, that file governs and takes
-              precedence over this paragraph.
+              . You can use, change and share the code as long as you keep the copyright notice. The
+              bundled Google Nearby protocol files keep their own Apache 2.0 licence.
             </p>
 
             <h2>Contributions</h2>
             <p>
               Issues and pull requests are welcome, and contributors are credited in the release
               notes. By opening a pull request you agree that your contribution may be included in
-              the project and distributed under whatever licence the project adopts.
+              the project and distributed under the same MIT Licence.
             </p>
 
             <h2>Downloads</h2>
             <p>
-              Builds are distributed through GitHub Releases. The macOS build is ad-hoc signed
-              rather than notarised, which is why macOS asks you to confirm the first launch — see{' '}
+              Builds are distributed through GitHub Releases. The macOS build is not
+              notarised by Apple, which is why macOS asks you to confirm the first launch — see{' '}
               <a href={ROUTES.docs}>the install guide</a>. Only download from the official
               releases page; builds obtained anywhere else are not ours.
             </p>

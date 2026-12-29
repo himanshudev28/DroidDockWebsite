@@ -51,15 +51,15 @@ export function Hero() {
               variants={settle}
               className="display text-[clamp(2.3rem,4.6vw,3.9rem)]"
             >
-              Stop reaching
+              Your Android,
               <br />
-              for your phone.
+              on your Mac.
             </motion.h1>
 
             <motion.p variants={settle} className="measure mt-7 text-[1.125rem] text-fg-2">
               DroidDock puts your Android's clipboard, notifications, messages, files, calls,
-              screen and camera on your Mac. It runs entirely on your own network — there is no
-              account, no server, and nothing to sign into.
+              screen and camera on your Mac. It works over your own Wi-Fi with no ADB, no account
+              and no server.
             </motion.p>
 
             <motion.div variants={settle} className="mt-9 flex flex-wrap items-center gap-3">
@@ -71,7 +71,7 @@ export function Hero() {
                 <span className="flex flex-col items-start leading-tight">
                   <span>Download for macOS</span>
                   <span className="readout mt-0.5 text-[9px] text-on-amber/70">
-                    v{RELEASE.version} · Apple Silicon · ~6 MB
+                    v{RELEASE.version} · Apple Silicon & Intel · 16 MB
                   </span>
                 </span>
               </a>
@@ -93,7 +93,7 @@ export function Hero() {
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line/70 pt-5"
             >
               {[
-                { icon: <AppleIcon size={13} />, text: 'Tauri 2 · native Rust, not a browser' },
+                { icon: <AppleIcon size={13} />, text: 'SwiftUI + Rust · no bundled browser' },
                 { icon: <GithubIcon size={13} />, text: 'Source on GitHub' },
               ].map((m) => (
                 <span key={m.text} className="flex items-center gap-2 text-fg-3">

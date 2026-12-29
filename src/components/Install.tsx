@@ -51,7 +51,7 @@ export function Install() {
                   className="inline-flex max-w-full items-center gap-2.5 rounded-md bg-amber px-4 py-3 text-[0.8125rem] font-semibold break-all text-on-amber transition-colors duration-200 hover:bg-amber-hi sm:text-[0.875rem]"
                 >
                   <AppleIcon size={15} />
-                  DroidDock_{RELEASE.version}_aarch64.dmg
+                  DroidDock.dmg
                 </a>
                 <a
                   href={RELEASE.apk}

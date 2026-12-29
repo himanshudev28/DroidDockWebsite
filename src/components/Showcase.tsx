@@ -11,16 +11,16 @@ const MAC_VIEWS = [
     tab: 'Dashboard',
     file: 'mac-dashboard',
     caption:
-      "The phone card stays pinned beside whatever tab you're in — wallpaper, live clock, battery, and one-tap Files, Messages and Mirror.",
-    alt: "DroidDock on macOS: a phone card showing the Samsung's wallpaper and a 12:56 clock beside a panel reading 73% battery and Android 16",
+      "Your phone at a glance: what's playing, its battery, quick actions and the latest notifications.",
+    alt: "DroidDock dashboard on macOS: a phone card with clock, music and battery beside quick actions and recent Android notifications",
   },
   {
-    id: 'apps',
-    tab: 'Apps',
-    file: 'mac-apps',
+    id: 'files',
+    tab: 'Files',
+    file: 'mac-files',
     caption:
-      'Every launchable app with its real icon, pulled from the phone. Prefix-ranked search, and any app can open in its own Mac window.',
-    alt: "DroidDock's Apps tab: a dense grid of real Android app icons read off the connected phone",
+      "Your phone's storage in a Finder-style list. Drag files in or out, and follow every transfer.",
+    alt: "DroidDock on macOS browsing an Android phone's storage in a Finder-style list with Photos and Transfers tabs",
   },
   {
     id: 'notifications',
@@ -35,8 +35,8 @@ const MAC_VIEWS = [
     tab: 'Mirror',
     file: 'mac-mirror',
     caption:
-      "The pop-out mirror window, always on top and shaped like the phone. The Android home screen here is live — it's taking clicks from the Mac.",
-    alt: 'A phone-shaped always-on-top window on the Mac showing the live Android home screen with its wallpaper and dock',
+      "Every way to put the phone's screen on your Mac. Wi-Fi mirror needs no ADB; the ADB modes are optional extras.",
+    alt: "DroidDock's Mirror page on macOS, listing Wi-Fi mirror, ADB mirror and Desktop mode, each with a start button",
   },
 ] as const
 
@@ -70,7 +70,7 @@ export function Showcase() {
       <Container>
         <Heading
           title="This is the actual app."
-          lede="Screenshots from the shipping build, not renders. The Mac client is a native Rust binary in a ~6 MB bundle — the whole window below is Tauri, not a packaged browser."
+          lede="Screenshots with sample data, not renders. The Mac app is SwiftUI on a Rust core, with no packaged browser inside."
           className="max-w-3xl"
         />
 
@@ -122,7 +122,7 @@ export function Showcase() {
             >
               {/* All four stay mounted and stacked so switching is instant
                   and never flashes an empty frame. ~25-70 KB each. */}
-              <div className="relative" style={{ aspectRatio: '1120 / 720' }}>
+              <div className="relative" style={{ aspectRatio: '1120 / 676' }}>
                 {MAC_VIEWS.map((v, i) => (
                   <motion.img
                     key={v.id}
@@ -130,7 +130,7 @@ export function Showcase() {
                     srcSet={`${url(`/shots/${v.file}.webp`)} 560w, ${url(`/shots/${v.file}@2x.webp`)} 1120w`}
                     sizes="(min-width: 1024px) 54vw, 92vw"
                     width={1120}
-                    height={720}
+                    height={676}
                     alt={v.alt}
                     loading="lazy"
                     decoding="async"

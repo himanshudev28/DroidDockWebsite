@@ -147,8 +147,8 @@ function Requirements() {
       <H id="requirements">Requirements</H>
       <ul>
         <li>
-          <strong>A Mac with Apple Silicon.</strong> The published <code>.dmg</code> is
-          <code> aarch64</code>. Intel Macs need a build from source.
+          <strong>A Mac with macOS 14 Sonoma or later.</strong> The same <code>.dmg</code> runs on
+          Apple Silicon and Intel.
         </li>
         <li>
           <strong>An Android phone.</strong> Everything core works on Android 8 and up; clipboard
@@ -156,14 +156,16 @@ function Requirements() {
           clipboard reads, which is handled for you.
         </li>
         <li>
-          <strong>Both devices on the same Wi-Fi network.</strong> There is no cloud relay — if
-          they can't see each other on the LAN, they can't connect.
+          <strong>Both devices on the same Wi-Fi network</strong> for pairing and everyday use.
+          There is no cloud relay. If Wi-Fi drops, notifications, calls and messages carry on over
+          Bluetooth.
         </li>
       </ul>
       <p>
         You do <strong>not</strong> need ADB, scrcpy, Developer Options, USB debugging, a cable, or
-        an account. <code>adb</code> is downloaded on demand only if you deliberately use the
-        optional power-user paths.
+        an account. The Mac app does fetch <code>adb</code> from Google by itself on first launch if
+        you don't have it (about 5 MB), so the optional extras are ready. Everything else works
+        without it.
       </p>
     </motion.section>
   )
@@ -174,21 +176,21 @@ function InstallMac() {
     <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
       <H id="install-mac">Install on the Mac</H>
       <Step n="1">
-        Download <code>DroidDock_{RELEASE.version}_aarch64.dmg</code> from the{' '}
-        <a href={RELEASE.releases} target="_blank" rel="noreferrer noopener">
-          releases page
-        </a>
-        , open it, and drag <strong>DroidDock.app</strong> into Applications.
+        Download <a href={RELEASE.dmg}>DroidDock.dmg</a>, open it, and drag <strong>DroidDock.app</strong> into Applications.
       </Step>
       <Step n="2">
-        <strong>First launch only:</strong> right-click the app → <strong>Open</strong> → then{' '}
-        <strong>Open</strong> in the dialog. A normal double-click will be refused.
+        <strong>First launch, macOS 15 or later:</strong> double-click the app and click{' '}
+        <strong>Done</strong> on the warning. Then open{' '}
+        <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click{' '}
+        <strong>Open Anyway</strong>.
+      </Step>
+      <Step n="3">
+        <strong>First launch, macOS 14:</strong> right-click the app → <strong>Open</strong> →{' '}
+        <strong>Open</strong>.
       </Step>
       <Note>
-        The build is ad-hoc signed rather than notarised, because notarisation requires a paid
-        Apple Developer account. That's the whole reason for the right-click dance — it isn't a
-        sign anything is wrong with the download. If macOS doesn't offer you an{' '}
-        <strong>Open</strong> button at all, clear the quarantine flag instead:
+        The app isn't notarised, because that requires a paid Apple Developer account. That's the
+        whole reason for the extra step. If neither way works, clear the quarantine flag instead:
       </Note>
       <Code>xattr -dr com.apple.quarantine /Applications/DroidDock.app</Code>
     </motion.section>
@@ -251,6 +253,8 @@ function Pairing() {
       <Step n="3">
         On the phone, tap <strong>Pair with Mac</strong> and scan the code. If the camera is being
         difficult, tap <strong>Pair Manually</strong> and type the IP and token instead.
+        Scanning is safer: it gives the phone the Mac's security key, so the link is encrypted from
+        the first connection.
       </Step>
       <p>
         After that they reconnect on their own whenever both apps are open on the same network.
@@ -328,7 +332,7 @@ function AlertsDoc() {
       <p>
         Alerts support inline reply and dismiss, and individual apps can be muted. SMS threads get
         a two-pane chat on the Mac with search and a live-syncing composer. Incoming calls appear
-        with caller ID, and you can place calls from the Mac.
+        with caller ID, and you can place, answer, decline and hang up calls from the Mac.
       </p>
     </motion.section>
   )
@@ -357,7 +361,7 @@ function MirroringDoc() {
       <h3>Desktop mode</h3>
       <p>
         Mirrors a virtual Android display instead of the phone's own screen, so the phone stays
-        usable while you work on the Mac.
+        usable while you work on the Mac. This one uses ADB.
       </p>
       <Note>
         MediaProjection requires a consent prompt before screen capture — that's an OS rule, not a
@@ -391,18 +395,14 @@ function UpdatingDoc() {
     <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
       <H id="updating">Updating</H>
       <p>
-        From v2.0.0 onward both apps update themselves — the Mac in place, and the Android APK
-        too, now that it ships signed with a stable release key.
+        Both apps check GitHub for new versions and update in place. The Mac app only installs an
+        update signed with the same certificate as the copy you have.
       </p>
       <Note tone="warn">
-        <strong>Updating the Mac app revokes its Accessibility permission,</strong> and macOS
-        doesn't tell you. Because the app is ad-hoc signed rather than Developer ID signed, the
-        permission is recorded against a hash of the exact binary, and every release is a
-        different binary. The row stays in Privacy &amp; Security with the switch still on, but
-        the Mac silently ignores every remote click and keystroke. Fix it with{' '}
-        <strong>Settings → System → Reset permission</strong> in DroidDock, then tick DroidDock
-        when macOS asks. Unticking and re-ticking the stale row usually doesn't help — the row
-        itself is dead.
+        <strong>Coming from 3.0.0 or earlier?</strong> Download the new <code>.dmg</code> once by
+        hand, then re-grant Accessibility with{' '}
+        <strong>Settings → Remote &amp; Privacy → Reset permission</strong> in DroidDock. Newer
+        versions keep the permission across updates.
       </Note>
       <p>
         Reinstalling the Android APK switches the accessibility service off again, so re-enable it
@@ -418,8 +418,8 @@ const FAULTS = [
     a: 'The accessibility service is off. Video streams over MediaProjection, but every tap, swipe and nav press is injected through the accessibility service — with it off they are silently discarded. Re-enable “Clipboard & Screen Control”, and remember that reinstalling the APK turns it off again.',
   },
   {
-    q: "Remote clicks stopped working on the Mac after an update.",
-    a: 'macOS revoked Accessibility because the binary hash changed. Use Settings → System → Reset permission in DroidDock, then approve it again. See Updating above.',
+    q: "Remote clicks stopped working on the Mac after updating from 3.0.0 or earlier.",
+    a: 'Older versions were signed differently, so macOS dropped the Accessibility permission. Use Settings → Remote & Privacy → Reset permission in DroidDock, then approve it again.',
   },
   {
     q: 'No phone can connect, but the Mac app looks healthy.',
@@ -431,7 +431,7 @@ const FAULTS = [
   },
   {
     q: "macOS won't open the app at all.",
-    a: 'Right-click → Open → Open, first launch only. If no Open button is offered, run the xattr command in Install on the Mac to clear the quarantine flag.',
+    a: 'On macOS 15 or later: System Settings → Privacy & Security → Open Anyway. On macOS 14: right-click → Open → Open. If neither works, run the xattr command in Install on the Mac.',
   },
   {
     q: 'Phone notifications never reach the Mac.',
@@ -501,24 +501,19 @@ function FromSource() {
     <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
       <H id="source">Building from source</H>
       <p>
-        You need <a href="https://rustup.rs">Rust</a> (stable) and Node 22+ for the Mac app, and
-        JDK 17 for Android.
+        The Mac app needs the Xcode 16 command-line tools and{' '}
+        <a href="https://rustup.rs">Rust</a> (stable). The Android app needs JDK 17.
       </p>
-      <Code>{`# Mac app — Tauri 2, Rust backend + React frontend
-cd droiddock-tauri/app
-npm install
-npm run tauri dev      # hot-reloads the frontend
-npm run tauri build    # .app + .dmg in src-tauri/target/release/bundle/
+      <Code>{`# Mac app — SwiftUI on a Rust core
+rustup target add aarch64-apple-darwin
+droiddock-native/scripts/build.sh   # → droiddock-native/build/DroidDock.app
 
 # Android app
 cd droiddock-android
 ./gradlew installDebug`}</Code>
       <p>
-        The first <code>tauri dev</code> compiles the whole Rust dependency tree and takes a few
-        minutes; later runs are incremental. Releases are built by CI on a pushed tag — the
-        version in the artifact filenames comes from{' '}
-        <code>droiddock-tauri/app/src-tauri/tauri.conf.json</code>, so bump that to match the tag
-        before releasing.
+        The first build compiles the whole Rust dependency tree and takes a few minutes; later
+        builds are incremental.
       </p>
     </motion.section>
   )

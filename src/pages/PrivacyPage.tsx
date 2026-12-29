@@ -4,7 +4,7 @@ import { ROUTES } from '../lib/paths'
 import { Container, Section } from '../ui/primitives'
 import { PageIntro } from './PageIntro'
 
-const UPDATED = '6 September 2026'
+const UPDATED = '29 December 2026'
 
 export function PrivacyPage() {
   return (
@@ -21,7 +21,7 @@ export function PrivacyPage() {
           <div className="prose-doc min-w-0 max-w-none lg:max-w-[68ch]">
             <h2>The apps</h2>
             <p>
-              <strong>Nothing is collected and nothing is transmitted off your network.</strong>{' '}
+              <strong>Nothing is collected, and your phone data never goes to a server.</strong>{' '}
               There is no analytics SDK, no crash reporting service, no account system and no
               server operated by anyone. The Mac app and the Android app exchange data directly
               with each other over a WebSocket on your LAN, gated by a pairing token you generate
@@ -35,6 +35,11 @@ export function PrivacyPage() {
               storage. Neither app uploads any of it anywhere.
             </p>
             <p>
+              Both apps ask GitHub whether a newer version exists, about once a day. GitHub sees that
+              request the way it sees any other download. On first launch, if <code>adb</code> isn't
+              already on your Mac, the Mac app downloads it from Google.
+            </p>
+            <p>
               Clipboard history is deliberately memory-only and capped. It is never written to
               disk, because a persisted clipboard log is a plaintext record of every password and
               one-time code you have copied.
@@ -42,17 +47,16 @@ export function PrivacyPage() {
 
             <h2>What the link actually protects</h2>
             <p>
-              The LAN WebSocket is gated by a pairing token. Optional{' '}
-              <strong>AES-256-GCM</strong> (Settings → Security, off by default) encrypts JSON
-              control messages, keyed off that token.
+              The link is gated by a pairing token and encrypted with <strong>TLS</strong> over
+              Wi-Fi, including files, photos and mirror video. The Bluetooth and USB links are
+              encrypted too. Once a phone has connected securely, it never falls back to an
+              unencrypted link.
             </p>
             <p>
-              <strong>The scope, stated plainly:</strong> binary frames — file chunks, thumbnails,
-              app icons and mirror video — stay in the clear even with encryption on, because
-              wrapping them means surgery on the hot transfer and mirror loops. This is{' '}
-              <strong>not</strong> end-to-end encryption of everything, and nothing in the app
-              claims it is. Full TLS on the link is on the roadmap and is not in the build. Treat
-              the link as appropriate for a network you trust, not a hostile one.
+              <strong>Two exceptions:</strong> phone apps older than 3.5.0 connect without TLS until
+              they are updated. And if you pair by typing the IP and token instead of scanning the QR
+              code, the very first connection isn't encrypted, so do that only on a network you trust. Settings → Connection on the Mac shows whether the link is
+              encrypted.
             </p>
 
             <h2>This website</h2>

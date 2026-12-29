@@ -15,6 +15,9 @@ export const ROUTES = {
   docs: url('/docs/'),
   privacy: url('/privacy/'),
   terms: url('/terms/'),
+  notifications: url('/android-notifications-on-mac/'),
+  clipboard: url('/android-mac-clipboard/'),
+  mirror: url('/mirror-android-to-mac/'),
 } as const
 
 /** A link to a section of the home page that works from any page. */

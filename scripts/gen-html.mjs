@@ -5,21 +5,49 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
 const SITE = 'DroidDock'
+const ORIGIN = process.env.SITE_ORIGIN ?? 'https://himanshudev28.github.io'
+// Vite swaps %BASE_URL% for the deploy path, so these follow a repo rename.
+const abs = (path = '') => `${ORIGIN}%BASE_URL%${path}`
 const PAGES = [
-  { out: 'index.html', entry: 'src/entries/home.tsx', title: 'DroidDock — dock your Android to your Mac',
-    desc: 'Clipboard, notifications, files, messages, calls, screen mirror and camera between your Android phone and your Mac, over your own Wi-Fi. No ADB, no scrcpy, no Developer Options.' },
-  { out: 'docs/index.html', entry: 'src/entries/docs.tsx', title: 'Documentation — DroidDock',
-    desc: 'Install, permissions, pairing, mirroring and troubleshooting for DroidDock on macOS and Android.' },
+  { out: 'index.html', entry: 'src/entries/home.tsx', title: 'DroidDock: Android notifications, clipboard and files on your Mac',
+    desc: 'Free Mac app for Android phones. Get notifications, share the clipboard, move files, text, call and mirror your screen over Wi-Fi. No ADB, no account.', app: true },
+  { out: 'docs/index.html', entry: 'src/entries/docs.tsx', title: 'Connect an Android phone to a Mac: DroidDock setup guide',
+    desc: 'How to connect an Android phone to a Mac over Wi-Fi with DroidDock: install, permissions, pairing, clipboard, notifications, mirroring and fixes.' },
   { out: 'privacy/index.html', entry: 'src/entries/privacy.tsx', title: 'Privacy — DroidDock',
     desc: 'What DroidDock collects (nothing), what leaves your network (nothing), and what this website loads.' },
   { out: 'terms/index.html', entry: 'src/entries/terms.tsx', title: 'Terms — DroidDock',
     desc: 'Terms of use for the DroidDock apps and this website, including warranty and licensing status.' },
+  { out: 'android-notifications-on-mac/index.html', entry: 'src/entries/notifications.tsx', title: 'Get Android notifications on your Mac without ADB',
+    desc: 'See and reply to Android notifications on a Mac over Wi-Fi. Free, with no ADB, cable or account. Setup steps and fixes when nothing shows up.' },
+  { out: 'android-mac-clipboard/index.html', entry: 'src/entries/clipboard.tsx', title: 'Copy and paste between Android and Mac',
+    desc: 'Share the clipboard between an Android or Samsung phone and a Mac over Wi-Fi. Free setup guide, with what Android 13 and One UI block and why.' },
+  { out: 'mirror-android-to-mac/index.html', entry: 'src/entries/mirror.tsx', title: 'Mirror an Android screen to a Mac without ADB',
+    desc: 'Show and control your Android phone in a Mac window over Wi-Fi, with no ADB or Developer Options, and when scrcpy is the better choice.' },
   { out: '404.html', entry: 'src/entries/notfound.tsx', title: 'Not found — DroidDock', desc: 'That page does not exist.', noindex: true },
 ]
 
 // Runs before first paint so a pinned theme never flashes the other one.
 // Must stay in step with src/lib/theme.ts.
 const THEME = `(function(){try{var t=localStorage.getItem('droiddock-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})()`
+
+const pageUrl = (p) => abs(p.out.replace(/index\.html$/, ''))
+
+// Only facts that are true of the shipping app. No ratings: there are none.
+const APP = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE,
+  description: PAGES[0].desc,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'macOS 14 or later, Android 8 or later',
+  url: abs(),
+  image: abs('og.jpg'),
+  downloadUrl: 'https://github.com/himanshudev28/MacDroid/releases/latest',
+  sameAs: 'https://github.com/himanshudev28/MacDroid',
+  license: 'https://github.com/himanshudev28/MacDroid/blob/main/LICENSE',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'Himanshu Singh', url: 'https://github.com/himanshudev28' },
+}
 
 const html = (p) => `<!doctype html>
 <html lang="en">
@@ -39,8 +67,15 @@ const html = (p) => `<!doctype html>
     <meta property="og:site_name" content="${SITE}" />
     <meta property="og:title" content="${p.title}" />
     <meta property="og:description" content="${p.desc}" />
-    <meta property="og:image" content="/droiddock-icon.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${abs('og.jpg')}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The DroidDock dashboard on a Mac, showing a connected Android phone" />
+    <meta name="twitter:card" content="summary_large_image" />
+    ${p.noindex ? '' : `<link rel="canonical" href="${pageUrl(p)}" />
+    <meta property="og:url" content="${pageUrl(p)}" />`}
+    ${p.app ? `<script type="application/ld+json">${JSON.stringify(APP)}</script>` : ''}
+    <noscript><style>#root [style*="opacity:0;"],#root [style$="opacity:0"],#root [style*="scaleX(0)"]{opacity:1!important;transform:none!important}</style></noscript>
 
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />

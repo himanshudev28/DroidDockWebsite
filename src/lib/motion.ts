@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import type { Transition, Variants } from 'motion/react'
 
 /* Exponential ease-outs, mirroring the CSS tokens. No bounce, no elastic. */
@@ -46,21 +46,21 @@ export const inView = { once: true, amount: 'some', margin: '0px 0px -10% 0px' }
  * because the ambient loops (packets, lamps) need to stop the moment a
  * user flips the OS setting.
  */
+const REDUCED = '(prefers-reduced-motion: reduce)'
+const subscribeReduced = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCED)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
-
-  useEffect(() => {
-    if (!window.matchMedia) return
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
-  return reduced
+  // The server snapshot is `false`, so prerendered HTML and the first
+  // client render always agree; React re-renders right after if it differs.
+  return useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia(REDUCED).matches,
+    () => false,
+  )
 }
 
 /**

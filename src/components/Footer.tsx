@@ -55,7 +55,7 @@ export function Footer() {
               </a>
             </motion.div>
             <motion.p variants={settle} className="readout mt-6 text-[9px] text-fg-4">
-              v{RELEASE.version} · Apple Silicon · Android 8+ · updates itself from here on
+              v{RELEASE.version} · macOS 14+ · Android 8+ · updates itself from here on
             </motion.p>
           </motion.div>
         </Container>
@@ -70,14 +70,17 @@ export function Footer() {
                 <span className="text-[0.9375rem] font-bold text-fg">DroidDock</span>
               </div>
               <p className="mt-3 max-w-xs text-[0.875rem] text-fg-3">
-                An Android ↔ Mac bridge that runs on your own network. Built with Tauri 2 and
-                Jetpack Compose.
+                An Android ↔ Mac bridge that runs on your own network. Built with SwiftUI, Rust
+                and Jetpack Compose.
               </p>
             </div>
 
             <nav className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3 lg:grid-cols-4" aria-label="Footer">
               {[
                 { label: 'Documentation', href: ROUTES.docs },
+                { label: 'Android notifications on Mac', href: ROUTES.notifications },
+                { label: 'Android and Mac clipboard', href: ROUTES.clipboard },
+                { label: 'Mirror Android to Mac', href: ROUTES.mirror },
                 { label: 'Capabilities', href: home('capabilities') },
                 { label: 'How it works', href: home('protocol') },
                 { label: 'Install', href: home('install') },
