@@ -16,6 +16,10 @@ const PAGES: Record<string, ReactNode> = {
   'android-notifications-on-mac/index.html': <GuidePage id="notifications" />,
   'android-mac-clipboard/index.html': <GuidePage id="clipboard" />,
   'mirror-android-to-mac/index.html': <GuidePage id="mirror" />,
+  'answer-android-calls-on-mac/index.html': <GuidePage id="calls" />,
+  'send-sms-from-mac-with-android/index.html': <GuidePage id="sms" />,
+  'phone-link-for-mac/index.html': <GuidePage id="phoneLink" />,
+  'android-mac-apps-compared/index.html': <GuidePage id="compare" />,
   '404.html': <NotFoundPage />,
 }
 

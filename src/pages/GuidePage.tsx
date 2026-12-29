@@ -4,7 +4,7 @@ import { RELEASE } from '../lib/content'
 import { ROUTES } from '../lib/paths'
 import { Container, Section } from '../ui/primitives'
 import { PageIntro } from './PageIntro'
-import { Note, Step } from './docs-parts'
+import { Note, Step, Table } from './docs-parts'
 
 /** How-to pages for one job each. Same rule as the rest of the site: only
  *  what the shipping app does, including where it falls short. */
@@ -17,6 +17,7 @@ function Setup() {
       <Step n="1">
         Download <a href={RELEASE.dmg}>DroidDock for Mac</a> (macOS 14 or later, Apple Silicon or
         Intel) and the <a href={RELEASE.apk}>Android app</a> (Android 8 or later). Both are free.
+        Android may warn you about the app. <a href={`${ROUTES.docs}#install-android`}>Here's why</a>.
       </Step>
       <Step n="2">
         macOS blocks the first launch because the app isn't notarised by Apple. Allow it once in{' '}
@@ -158,6 +159,213 @@ export const GUIDES = {
         <p>
           Android always asks before an app captures the screen. No app installed the normal way can
           skip that prompt.
+        </p>
+      </>
+    ),
+  },
+  calls: {
+    title: 'Answer Android phone calls from your Mac',
+    lede: 'See who is calling on your Mac, then answer, decline, mute or hang up from there. The voice stays on the phone.',
+    body: (
+      <>
+        <p>
+          DroidDock shows a pop-up on the Mac when your Android phone rings. You control the call
+          from the Mac, but you talk and listen on the phone, its speaker, or whatever headset the
+          phone is using. The call's sound does not move to the Mac.
+        </p>
+        <Setup />
+        <h2>Turn on calls</h2>
+        <Step n="1">
+          In the Android app, grant the <strong>SMS · Contacts · Calls</strong> permissions. Without
+          the Calls permission, the Answer button is greyed out.
+        </Step>
+        <Step n="2">
+          For WhatsApp calls, also grant <strong>Notification access</strong>. Then turn on the{' '}
+          <strong>Clipboard &amp; Screen Control</strong> accessibility service: it is what answers
+          WhatsApp calls, and some phones, such as Samsung's, need it for the speaker button.
+        </Step>
+        {RESTRICTED}
+        <Step n="3">
+          When the phone rings, click <strong>Answer</strong> or <strong>Decline</strong> in the
+          pop-up. The speaker button next to them answers straight onto the phone's speaker.
+        </Step>
+        <Step n="4">
+          If you always want the speaker, turn on <strong>Answer on speaker</strong> in the Mac
+          app's settings. It is off until you do.
+        </Step>
+        <h2>Call someone from the Mac</h2>
+        <p>
+          Open <strong>Calls</strong>, type a number or search your contacts, and click{' '}
+          <strong>Call</strong>. The phone places the call with your normal SIM and plan.
+        </p>
+        <h2>WhatsApp and other internet calls</h2>
+        <p>
+          These show the caller's name too, and you can decline and hang up from the Mac. Answer
+          works by pressing the real button on the phone.
+        </p>
+        <h2>What it can't do</h2>
+        <ul>
+          <li>Use the Mac's microphone and speakers for the call.</li>
+          <li>
+            Send keypad tones, such as “press 1 for support”, without ADB. Android only lets the
+            phone's own dialer do that.
+          </li>
+          <li>
+            Guarantee mute and speaker on every phone. The phone's dialer can override them, so the
+            Mac shows what the phone reports back.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  sms: {
+    title: 'Send SMS from a Mac with an Android phone',
+    lede: 'Read and write your Android phone’s text messages in a Mac window. They go out from your own number.',
+    body: (
+      <>
+        <p>
+          The Messages app on a Mac works with an iPhone, not with an Android phone. Two free ways to text from a Mac with Android are Google Messages in a browser, or an app
+          such as DroidDock.
+        </p>
+        <h2>Which one should you use?</h2>
+        <p>
+          <strong>Use{' '}
+          <a href="https://support.google.com/messages/answer/7611075?hl=en" target="_blank" rel="noreferrer noopener">
+            Google Messages for web
+          </a></strong>{' '}
+          if you only need texts, or if you use RCS chats. There is nothing to install on the Mac,
+          but the phone has to use Google Messages and both sides need internet.
+        </p>
+        <p>
+          <strong>Use DroidDock</strong> if you want SMS in a Mac app next to your phone's
+          notifications, calls and files, over your own Wi-Fi and without signing in.
+        </p>
+        <Setup />
+        <h2>Send a text from the Mac</h2>
+        <Step n="1">
+          In the Android app, grant the <strong>SMS · Contacts · Calls</strong> permissions.
+        </Step>
+        <Step n="2">
+          On the Mac, open <strong>Messages</strong>. Your conversations load from the phone, and
+          you can search them.
+        </Step>
+        <Step n="3">
+          Pick a conversation, or press <strong>⌘N</strong> and type a name or number. Write your
+          message and press Return.
+        </Step>
+        <p>
+          The phone sends the message, so your carrier charges the same as if you had typed it
+          there.
+        </p>
+        <h2>What it can't do</h2>
+        <ul>
+          <li>
+            Show picture messages (MMS) or RCS chats in the Messages window. It is for SMS only.
+          </li>
+          <li>
+            For those, grant <strong>Notification access</strong>. New ones then arrive on the Mac as
+            notifications, and you can reply when the app on the phone allows it.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  phoneLink: {
+    title: 'Phone Link for Mac: what to use instead',
+    lede: 'Microsoft’s Phone Link needs a Windows PC. This is what does the same jobs for an Android phone and a Mac.',
+    body: (
+      <>
+        <p>
+          There is no Phone Link for Mac.{' '}
+          <a href="https://support.microsoft.com/en-us/windows/apps/phonelink/phone-link-requirements-and-setup" target="_blank" rel="noreferrer noopener">
+            Microsoft's requirements
+          </a>{' '}
+          ask for a PC with Windows 10 or 11. On a Mac you need a different app, and DroidDock is a
+          free one that covers most of the same ground.
+        </p>
+        <h2>What you get on a Mac</h2>
+        <Table
+          head={['In Phone Link', 'In DroidDock on a Mac']}
+          rows={[
+            ['Notifications', 'Yes, with inline reply and dismiss'],
+            ['Text messages', 'Yes, SMS only'],
+            ['Calls', 'Answer, decline, dial, mute and hang up. You talk on the phone, not the Mac'],
+            ['Recent photos', 'Yes, plus video and the phone’s files'],
+            ['Using phone apps', 'Yes, by mirroring the phone’s screen. Opening one app in its own window needs ADB'],
+            ['Shared clipboard', 'Yes, both ways for text'],
+          ]}
+        />
+        <p>
+          The biggest difference is calls. Phone Link can carry the call's sound to the PC. DroidDock
+          can't carry it to the Mac.
+        </p>
+        <Setup />
+        <h2>Other options</h2>
+        <p>
+          AirSync, KDE Connect and Google Messages can also do parts of this. See{' '}
+          <a href={ROUTES.compare}>how they compare</a>.
+        </p>
+        <p>
+          DroidDock is an independent project and has no connection to Microsoft. Phone Link is a
+          Microsoft product.
+        </p>
+      </>
+    ),
+  },
+  compare: {
+    title: 'Android and Mac apps compared: DroidDock, AirSync, KDE Connect, Google Messages',
+    lede: 'Four ways to connect an Android phone to a Mac, and when to choose each one. Checked in December 2026.',
+    body: (
+      <>
+        <p>
+          We make DroidDock, so read this with that in mind. The facts about the other apps come
+          from their own websites, linked below. Where a site doesn't mention something, we say so
+          instead of guessing.
+        </p>
+        <Table
+          head={['', 'DroidDock', 'AirSync', 'KDE Connect', 'Google Messages']}
+          rows={[
+            ['Price', 'Free', 'Free, or AirSync+ at $2.49 a month or $50 once', 'Free', 'Free'],
+            ['Android app from', 'GitHub download', 'Google Play', 'Google Play or F-Droid', 'Google Play'],
+            ['Notifications', 'Yes, with reply', 'Yes, with reply', 'Yes', 'Its own messages only'],
+            ['Text messages', 'SMS inbox', 'No inbox listed', 'Reply to texts', 'SMS and RCS'],
+            ['Call controls', 'Yes', 'In AirSync+', 'Not listed', 'No'],
+            ['Clipboard', 'Yes', 'Yes', 'Yes', 'No'],
+            ['Screen mirroring', 'Yes', 'In AirSync+', 'Not listed', 'No'],
+            ['Open source', 'Yes', 'Yes', 'Yes', 'No'],
+          ]}
+        />
+        <h2>Choose DroidDock if</h2>
+        <p>
+          You want texts, call controls, files and mirroring together at no cost, and you're fine
+          installing an app from GitHub. That is its weak point: Android warns you about it, and
+          macOS asks you to allow it once.
+        </p>
+        <h2>Choose AirSync if</h2>
+        <p>
+          You want the Android app from Google Play. Notifications and clipboard are free. Mirroring,
+          call controls and the file browser are in the paid version, or free if you build the app
+          yourself. See <a href="https://sameerasw.com/airsync" target="_blank" rel="noreferrer noopener">AirSync's site</a>.
+        </p>
+        <h2>Choose KDE Connect if</h2>
+        <p>
+          You also use Linux or Windows, or want one long-running open project on every device. It
+          has a Mac download too. See{' '}
+          <a href="https://kdeconnect.kde.org/" target="_blank" rel="noreferrer noopener">KDE Connect's site</a>{' '}
+          and its{' '}
+          <a href="https://userbase.kde.org/KDEConnect" target="_blank" rel="noreferrer noopener">user guide</a>.
+        </p>
+        <h2>Choose Google Messages if</h2>
+        <p>
+          You only want to text. It opens in a browser, handles RCS, and needs no Mac app. Only one
+          computer can be active at a time. See{' '}
+          <a href="https://support.google.com/messages/answer/7611075?hl=en" target="_blank" rel="noreferrer noopener">
+            Google's guide
+          </a>.
+        </p>
+        <h2>Spotted a mistake?</h2>
+        <p>
+          Apps change. <a href={RELEASE.issues}>Tell us on GitHub</a> and we'll correct it.
         </p>
       </>
     ),

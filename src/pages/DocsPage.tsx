@@ -198,6 +198,16 @@ function InstallAndroid() {
         Android will ask you to allow installs from unknown apps for whichever app you downloaded
         it with. Grant it, then install.
       </Step>
+      <Note tone="warn">
+        <strong>Google Play Protect may warn about the app or block it.</strong> DroidDock comes from
+        GitHub instead of the Play Store, and it asks to read texts and notifications so it can show
+        them on your Mac. Scam apps ask for the same access. If Play Protect offers to scan the app,
+        let it. If it only warns about sensitive access or an unknown app, and you trust the{' '}
+        <a href={RELEASE.repo}>public source code</a>, you can choose{' '}
+        <strong>Install anyway</strong>. If it says the app is harmful or a virus, stop and{' '}
+        <a href={RELEASE.issues}>tell us on GitHub</a>. Only install the file from our GitHub
+        releases page, and leave Play Protect on.
+      </Note>
       <Step n="3">
         Open DroidDock and work through the permission prompts — each one maps to a feature, and
         skipping one just turns that feature off.

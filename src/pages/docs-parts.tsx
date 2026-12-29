@@ -65,6 +65,35 @@ export function Code({ children }: { children: string }) {
   )
 }
 
+/** A plain comparison table. The first column names the row. */
+export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="not-prose my-6 min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison table">
+      <table className={`w-full border-collapse text-left ${head.length > 2 ? 'min-w-[46rem]' : ''}`}>
+        <thead>
+          <tr className="border-b border-line-2 align-bottom">
+            {head.map((h, i) => (
+              <th key={i} scope="col" className="py-2 pr-5 text-[0.9375rem] font-semibold text-fg">
+                {h || <span className="sr-only">Feature</span>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([k, ...cells]) => (
+            <tr key={k} className="border-b border-line/60 align-top">
+              <th scope="row" className="py-3 pr-5 text-[0.9375rem] font-semibold text-fg">{k}</th>
+              {cells.map((c, i) => (
+                <td key={i} className="py-3 pr-5 text-[0.9375rem] text-fg-2">{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 const PERMISSIONS = [
   ['Notification access', 'Mirrors phone notifications to the Mac, with inline reply'],
   ['SMS · Contacts · Calls', 'Messages, the contact list, and caller ID on incoming calls'],

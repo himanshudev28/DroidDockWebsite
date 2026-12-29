@@ -34,7 +34,7 @@
 
 ## What this is
 
-A static site: a home page, documentation, three how-to guides, privacy, terms
+A static site: a home page, documentation, seven guides, privacy, terms
 and a 404. No client-side router, no backend, no analytics, no cookies.
 
 The design comes from the app icon: a Mac pane and a phone pane, in glass,
@@ -61,7 +61,7 @@ host without a rewrite rule.
 | URL | Source | What's on it |
 |---|---|---|
 | `/` | [`HomePage.tsx`](src/pages/HomePage.tsx) | Hero, features, clipboard demo, install, limits |
-| `/android-notifications-on-mac/`, `/android-mac-clipboard/`, `/mirror-android-to-mac/` | [`GuidePage.tsx`](src/pages/GuidePage.tsx) | One how-to guide each |
+| `/android-notifications-on-mac/`, `/android-mac-clipboard/`, `/mirror-android-to-mac/`, `/answer-android-calls-on-mac/`, `/send-sms-from-mac-with-android/`, `/phone-link-for-mac/`, `/android-mac-apps-compared/` | [`GuidePage.tsx`](src/pages/GuidePage.tsx) | One guide each |
 | `/docs/` | [`DocsPage.tsx`](src/pages/DocsPage.tsx) | 14 sections, permissions table, 9 troubleshooting entries |
 | `/privacy/` | [`PrivacyPage.tsx`](src/pages/PrivacyPage.tsx) | What's collected (nothing) and the honest encryption scope |
 | `/terms/` | [`TermsPage.tsx`](src/pages/TermsPage.tsx) | As-is, no warranty, licence status, no affiliation |

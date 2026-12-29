@@ -196,7 +196,7 @@ export const INSTALL_STEPS = [
   {
     n: '02',
     title: 'Install on the phone',
-    body: `Download the APK and sideload it. Android will ask you to allow installs from unknown apps.`,
+    body: `Download the APK and sideload it. Android will ask you to allow installs from unknown apps, and Play Protect may warn you, because the app can read texts and notifications and isn't from the Play Store.`,
     aside: `Grant notification access, SMS/contacts/calls, all-files access, the "Clipboard & Screen Control" accessibility service, and unrestricted battery when the app asks. Each one maps to a feature; skip one and that feature is off.`,
     code: null,
   },
@@ -234,6 +234,6 @@ export const SCOPE = [
   },
   {
     title: 'You sideload the Android app',
-    body: 'It is an APK from GitHub, not a Play Store app. On Android 13 and later you also have to allow restricted settings before the accessibility service will turn on.',
+    body: 'It is an APK from GitHub, not a Play Store app, so Google Play Protect may warn you before it installs. On Android 13 and later you also have to allow restricted settings before the accessibility service will turn on.',
   },
 ]

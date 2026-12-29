@@ -9,6 +9,10 @@ const COLUMNS = [
     { label: 'Android notifications on Mac', href: ROUTES.notifications },
     { label: 'Android and Mac clipboard', href: ROUTES.clipboard },
     { label: 'Mirror Android to Mac', href: ROUTES.mirror },
+    { label: 'Answer Android calls on Mac', href: ROUTES.calls },
+    { label: 'Send SMS from a Mac', href: ROUTES.sms },
+    { label: 'Phone Link for Mac', href: ROUTES.phoneLink },
+    { label: 'Apps compared', href: ROUTES.compare },
     { label: 'Documentation', href: ROUTES.docs },
   ] },
   { title: 'DroidDock', links: [

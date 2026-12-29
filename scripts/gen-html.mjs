@@ -23,6 +23,14 @@ const PAGES = [
     desc: 'Share the clipboard between an Android or Samsung phone and a Mac over Wi-Fi. Free setup guide, with what Android 13 and One UI block and why.' },
   { out: 'mirror-android-to-mac/index.html', entry: 'src/entries/mirror.tsx', title: 'Mirror an Android screen to a Mac without ADB',
     desc: 'Show and control your Android phone in a Mac window over Wi-Fi, with no ADB or Developer Options, and when scrcpy is the better choice.' },
+  { out: 'answer-android-calls-on-mac/index.html', entry: 'src/entries/calls.tsx', title: 'Answer Android phone calls from your Mac',
+    desc: 'See who is calling on your Mac and answer, decline, mute or hang up your Android phone from there. Free, over Wi-Fi. The voice stays on the phone.' },
+  { out: 'send-sms-from-mac-with-android/index.html', entry: 'src/entries/sms.tsx', title: 'Send SMS from a Mac with an Android phone',
+    desc: 'Two free ways to text from a Mac with an Android phone: Google Messages for web or DroidDock. Setup steps, and what each one can and cannot do.' },
+  { out: 'phone-link-for-mac/index.html', entry: 'src/entries/phoneLink.tsx', title: 'Phone Link for Mac: what to use with Android',
+    desc: 'Microsoft Phone Link only runs on Windows. Here is a free way to get Android notifications, texts, call controls and photos on a Mac instead.' },
+  { out: 'android-mac-apps-compared/index.html', entry: 'src/entries/compare.tsx', title: 'DroidDock vs AirSync vs KDE Connect on a Mac',
+    desc: 'An honest comparison of DroidDock, AirSync, KDE Connect and Google Messages for using an Android phone with a Mac: price, texts, calls, mirroring.' },
   { out: '404.html', entry: 'src/entries/notfound.tsx', title: 'Not found — DroidDock', desc: 'That page does not exist.', noindex: true },
 ]
 

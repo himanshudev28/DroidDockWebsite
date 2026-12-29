@@ -18,6 +18,10 @@ export const ROUTES = {
   notifications: url('/android-notifications-on-mac/'),
   clipboard: url('/android-mac-clipboard/'),
   mirror: url('/mirror-android-to-mac/'),
+  calls: url('/answer-android-calls-on-mac/'),
+  sms: url('/send-sms-from-mac-with-android/'),
+  phoneLink: url('/phone-link-for-mac/'),
+  compare: url('/android-mac-apps-compared/'),
 } as const
 
 /** A link to a section of the home page that works from any page. */
