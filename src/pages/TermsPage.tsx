@@ -10,13 +10,13 @@ export function TermsPage() {
   return (
     <Shell>
       <PageIntro
-        kicker="Terms"
+       
         title="Free, as-is, and honest about it."
         lede="DroidDock is a personal project given away for nothing. These terms are short because the arrangement is simple."
         meta={<p className="readout text-fg-4">Last updated {UPDATED}</p>}
       />
 
-      <Section pad="lg" rule={false}>
+      <Section>
         <Container>
           <div className="prose-doc min-w-0 max-w-none lg:max-w-[68ch]">
             <h2>The software is provided as-is</h2>

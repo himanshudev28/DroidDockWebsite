@@ -2,7 +2,6 @@ import { MotionConfig } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { Pointer } from './ui/Pointer'
 
 /**
  * Everything every page shares. `reducedMotion="user"` strips transform
@@ -13,7 +12,6 @@ import { Pointer } from './ui/Pointer'
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <Pointer />
       <Nav />
       <main id="main">{children}</main>
       <Footer />

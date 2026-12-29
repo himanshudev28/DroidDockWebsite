@@ -14,7 +14,7 @@ const PAGES = [
   { out: 'docs/index.html', entry: 'src/entries/docs.tsx', title: 'Connect an Android phone to a Mac: DroidDock setup guide',
     desc: 'How to connect an Android phone to a Mac over Wi-Fi with DroidDock: install, permissions, pairing, clipboard, notifications, mirroring and fixes.' },
   { out: 'privacy/index.html', entry: 'src/entries/privacy.tsx', title: 'Privacy — DroidDock',
-    desc: 'What DroidDock collects (nothing), what leaves your network (nothing), and what this website loads.' },
+    desc: 'What DroidDock collects (nothing), what it connects to, and what this website loads.' },
   { out: 'terms/index.html', entry: 'src/entries/terms.tsx', title: 'Terms — DroidDock',
     desc: 'Terms of use for the DroidDock apps and this website, including warranty and licensing status.' },
   { out: 'android-notifications-on-mac/index.html', entry: 'src/entries/notifications.tsx', title: 'Get Android notifications on your Mac without ADB',
@@ -55,8 +55,7 @@ const html = (p) => `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#e3dfda" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#6560f3" />
     <link rel="icon" type="image/png" href="/droiddock-icon.png" />
     <link rel="apple-touch-icon" href="/droiddock-icon.png" />
 
@@ -70,15 +69,15 @@ const html = (p) => `<!doctype html>
     <meta property="og:image" content="${abs('og.jpg')}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The DroidDock dashboard on a Mac, showing a connected Android phone" />
+    <meta property="og:image:alt" content="DroidDock: your Android, on your Mac" />
     <meta name="twitter:card" content="summary_large_image" />
     ${p.noindex ? '' : `<link rel="canonical" href="${pageUrl(p)}" />
     <meta property="og:url" content="${pageUrl(p)}" />`}
     ${p.app ? `<script type="application/ld+json">${JSON.stringify(APP)}</script>` : ''}
     <noscript><style>#root [style*="opacity:0;"],#root [style$="opacity:0"],#root [style*="scaleX(0)"]{opacity:1!important;transform:none!important}</style></noscript>
 
-    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <script>${THEME}</script>
   </head>

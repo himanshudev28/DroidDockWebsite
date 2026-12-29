@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 export function Step({ n, children }: { n: string; children: ReactNode }) {
   return (
     <div className="not-prose mb-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4">
-      <span className="readout mt-1 text-amber-ink tabular-nums" aria-hidden="true">
+      <span className="readout mt-1 text-brand-ink tabular-nums" aria-hidden="true">
         {n}
       </span>
       <p className="m-0 max-w-[62ch] text-fg-2">{children}</p>
@@ -22,10 +22,10 @@ export function Note({
   return (
     <aside
       className={`not-prose my-6 max-w-[70ch] rounded-lg border p-4 text-[0.9375rem] leading-relaxed ${
-        warn ? 'border-amber/35 bg-amber/8' : 'border-line-2 bg-panel/60'
+        warn ? 'border-brand/35 bg-brand/8' : 'border-line-2 bg-panel/60'
       }`}
     >
-      <p className="readout mb-2 text-[9px] text-amber-ink">
+      <p className="readout mb-2 text-[0.8125rem] text-brand-ink">
         {warn ? 'Known gotcha' : 'Note'}
       </p>
       <div className="max-w-[62ch] text-fg-2 [&_strong]:font-semibold [&_strong]:text-fg">
@@ -47,13 +47,13 @@ export function Code({ children }: { children: string }) {
     }
   }
   return (
-    <div className="not-prose my-5 min-w-0 overflow-hidden rounded-md border border-line-2 bg-panel-2">
+    <div className="not-prose my-5 min-w-0 overflow-hidden rounded-xl border border-line-2 bg-panel-2">
       <div className="flex items-center justify-between border-b border-line/70 px-3 py-1.5">
-        <span className="readout text-[9px] text-fg-4">shell</span>
+        <span className="readout text-[0.8125rem] text-fg-4">shell</span>
         <button
           type="button"
           onClick={copy}
-          className="rounded px-2 py-1 text-[0.6875rem] font-semibold text-fg-3 transition-colors duration-200 hover:text-amber-ink"
+          className="rounded px-2 py-1 text-[0.6875rem] font-semibold text-fg-3 transition-colors duration-200 hover:text-brand-ink"
         >
           {copied ? 'copied' : 'copy'}
         </button>
@@ -81,10 +81,10 @@ export function PermissionTable() {
       <table className="w-full min-w-[34rem] border-collapse text-left">
         <thead>
           <tr className="border-b border-line-2">
-            <th scope="col" className="readout py-2 pr-6 text-[9px] font-medium text-fg-4">
+            <th scope="col" className="readout py-2 pr-6 text-[0.8125rem] font-medium text-fg-4">
               Permission
             </th>
-            <th scope="col" className="readout py-2 text-[9px] font-medium text-fg-4">
+            <th scope="col" className="readout py-2 text-[0.8125rem] font-medium text-fg-4">
               What it buys
             </th>
           </tr>

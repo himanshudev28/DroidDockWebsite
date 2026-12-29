@@ -1,126 +1,60 @@
-import { motion } from 'motion/react'
 import { RELEASE } from '../lib/content'
-import { EASE_QUINT, settle, stagger } from '../lib/motion'
-import { AndroidIcon, AppleIcon, DownloadIcon, GithubIcon } from '../ui/icons'
-import { SpotlightGrid } from '../ui/SpotlightGrid'
-import { Container, Lamp, Readout } from '../ui/primitives'
-import { LinkStage } from './LinkStage'
+import { AndroidIcon, AppleIcon } from '../ui/icons'
+import { Button, Container } from '../ui/primitives'
+import { MacShot, PhoneShot } from '../ui/Shot'
 
+/** The app icon at full size: a Mac pane and a phone pane, overlapping on
+ *  violet. They slide together once, on load, in CSS only. */
 export function Hero() {
   return (
-    <div id="top" className="relative overflow-hidden pt-28 pb-[clamp(2.5rem,5vw,4rem)] lg:pt-32">
-      {/* Instrument-panel ground. Masked so it fades out well before it
-          reaches the type — a grid you can read through, not a texture. */}
-      <div
-        className="panel-grid pointer-events-none absolute inset-0"
-        style={{
-          maskImage: 'radial-gradient(120% 80% at 62% 32%, black, transparent 72%)',
-          WebkitMaskImage: 'radial-gradient(120% 80% at 62% 32%, black, transparent 72%)',
-          opacity: 0.55,
-        }}
-        aria-hidden="true"
-      />
-      {/* the same grid again, but lit under the pointer */}
-      <SpotlightGrid />
+    <div id="top" className="relative overflow-hidden">
+      <div className="field absolute inset-x-0 top-0 bottom-[clamp(6rem,17vw,15rem)]" aria-hidden="true" />
 
-      {/* a single warm bloom behind the phone, standing in for the lamp
-          on the desk this thing lives on */}
-      <div
-        className="pointer-events-none absolute top-[-10%] right-[-10%] h-[70vh] w-[70vw] max-w-[900px]"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--color-amber) 11%, transparent), transparent 62%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <Container className="relative">
-        <div className="grid items-center gap-x-10 gap-y-14 lg:grid-cols-12">
-          <motion.div
-            className="lg:col-span-6"
-            variants={stagger(0.1, 0.08)}
-            initial="hidden"
-            animate="shown"
-          >
-            <motion.div variants={settle} className="mb-7 flex items-center gap-2.5">
-              <Lamp size={6} pulse />
-              <Readout>Android ↔ macOS · over your own Wi-Fi</Readout>
-            </motion.div>
-
-            <motion.h1
-              variants={settle}
-              className="display text-[clamp(2.3rem,4.6vw,3.9rem)]"
-            >
-              Your Android,
-              <br />
-              on your Mac.
-            </motion.h1>
-
-            <motion.p variants={settle} className="measure mt-7 text-[1.125rem] text-fg-2">
-              DroidDock puts your Android's clipboard, notifications, messages, files, calls,
-              screen and camera on your Mac. It works over your own Wi-Fi with no ADB, no account
-              and no server.
-            </motion.p>
-
-            <motion.div variants={settle} className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href={RELEASE.dmg}
-                className="group inline-flex items-center gap-3 rounded-md bg-amber px-5 py-3.5 font-semibold text-on-amber transition-[background-color,transform] duration-200 hover:bg-amber-hi active:scale-[0.985] motion-reduce:active:scale-100"
-              >
-                <DownloadIcon size={17} />
-                <span className="flex flex-col items-start leading-tight">
-                  <span>Download for macOS</span>
-                  <span className="readout mt-0.5 text-[9px] text-on-amber/70">
-                    v{RELEASE.version} · Apple Silicon & Intel · 16 MB
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={RELEASE.apk}
-                className="inline-flex items-center gap-2.5 rounded-md border border-line-2 bg-panel/60 px-5 py-3.5 font-semibold text-fg transition-colors duration-200 hover:border-amber hover:text-amber-ink"
-              >
-                <AndroidIcon size={17} />
-                <span className="flex flex-col items-start leading-tight">
-                  <span>Get the APK</span>
-                  <span className="readout mt-0.5 text-[9px] text-fg-4">Sideload · Android 8+</span>
-                </span>
-              </a>
-            </motion.div>
-
-            <motion.div
-              variants={settle}
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line/70 pt-5"
-            >
-              {[
-                { icon: <AppleIcon size={13} />, text: 'SwiftUI + Rust · no bundled browser' },
-                { icon: <GithubIcon size={13} />, text: 'Source on GitHub' },
-              ].map((m) => (
-                <span key={m.text} className="flex items-center gap-2 text-fg-3">
-                  {m.icon}
-                  <Readout>{m.text}</Readout>
-                </span>
-              ))}
-              <a
-                href={RELEASE.repo}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="readout py-2 text-amber-ink underline decoration-amber-ink/40 underline-offset-4 transition-colors hover:decoration-amber-ink"
-              >
-                Read the source
-              </a>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="lg:col-span-6 lg:-mr-10 xl:-mr-[7vw]"
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease: EASE_QUINT }}
-          >
-            <LinkStage />
-          </motion.div>
+      <Container className="on-field relative pt-28 lg:pt-36">
+        <div className="grid items-end gap-x-10 gap-y-8 lg:grid-cols-12">
+          <h1 className="display text-[clamp(3rem,7.4vw,6.25rem)] leading-[0.95] lg:col-span-7">
+            Your Android,
+            <br />
+            on your Mac.
+          </h1>
+          <div className="lg:col-span-5">
+            <p className="max-w-[46ch] text-[1.125rem]">
+              Answer texts, share one clipboard, move files, take calls and see your phone's screen
+              without picking it up. Free, over your own Wi-Fi, with no account.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href={RELEASE.dmg} icon={<AppleIcon size={18} />}>
+                Download for Mac
+              </Button>
+              <Button href={RELEASE.apk} variant="outline" icon={<AndroidIcon size={18} />}>
+                Get the Android app
+              </Button>
+            </div>
+            <p className="readout mt-4">
+              Version {RELEASE.version}. Needs macOS 14 and Android 8, or later.
+            </p>
+          </div>
         </div>
+      </Container>
+
+      <Container className="relative mt-[clamp(2.5rem,5vw,4.5rem)] pb-14">
+        <div className="relative pr-[7%] pb-[7%]">
+          <div className="pane dock-mac rounded-[clamp(10px,1.6vw,20px)] p-[clamp(4px,0.7vw,9px)]">
+            <MacShot
+              file="mac-notifications"
+              eager
+              sizes="(min-width: 1280px) 1130px, 88vw"
+              alt="DroidDock on a Mac showing Android notifications from WhatsApp, Gmail and Calendar beside a card for the connected phone"
+            />
+          </div>
+          <PhoneShot
+            file="phone-home"
+            eager
+            className="dock-phone absolute right-0 bottom-0 w-[29%] sm:w-[23%]"
+            alt="The DroidDock Android app connected to a Mac, with Send File, media controls and Mac battery"
+          />
+        </div>
+        <p className="readout mt-4">Real screenshots of both apps, with sample data.</p>
       </Container>
     </div>
   )

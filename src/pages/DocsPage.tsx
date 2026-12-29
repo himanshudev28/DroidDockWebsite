@@ -1,9 +1,6 @@
-import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Shell } from '../Shell'
 import { RELEASE } from '../lib/content'
-import { inView, settle, stagger } from '../lib/motion'
-import { home } from '../lib/paths'
 import { Container, Readout, Section } from '../ui/primitives'
 import { PageIntro } from './PageIntro'
 import { Code, Note, PermissionTable, Step } from './docs-parts'
@@ -29,9 +26,8 @@ export function DocsPage() {
   return (
     <Shell>
       <PageIntro
-        kicker={`Documentation · v${RELEASE.version}`}
-        title="Getting DroidDock working."
-        lede="Install, permissions, pairing, and every failure mode worth knowing about — including the ones that look like bugs but are Android and macOS doing what they're designed to do."
+        title="Get DroidDock working"
+        lede="Install, permissions, pairing, and what to try when something doesn't work."
         meta={
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Readout className="text-fg-4">Applies to v{RELEASE.version} and later</Readout>
@@ -39,7 +35,7 @@ export function DocsPage() {
               href={RELEASE.issues}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-[0.875rem] text-amber-ink underline decoration-amber-ink/40 underline-offset-4 transition-colors hover:decoration-amber-ink"
+              className="text-[1rem] text-brand-ink underline decoration-brand-ink/40 underline-offset-4 transition-colors hover:decoration-brand-ink"
             >
               Something missing? Open an issue
             </a>
@@ -47,7 +43,7 @@ export function DocsPage() {
         }
       />
 
-      <Section pad="lg" rule={false}>
+      <Section>
         <Container>
           <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
             <Toc />
@@ -108,9 +104,9 @@ function Toc() {
                 <a
                   href={`#${s.id}`}
                   aria-current={on ? 'true' : undefined}
-                  className="-ml-px block border-l-2 py-1.5 pl-4 text-[0.875rem] transition-colors duration-200"
+                  className="-ml-px block border-l-2 py-1.5 pl-4 text-[1rem] transition-colors duration-200"
                   style={{
-                    borderColor: on ? 'var(--color-amber)' : 'transparent',
+                    borderColor: on ? 'var(--color-brand)' : 'transparent',
                     color: on ? 'var(--color-fg)' : 'var(--color-fg-3)',
                   }}
                 >
@@ -128,22 +124,15 @@ function Toc() {
 /* Each block is its own component purely so the page reads in order. */
 function H({ id, children }: { id: string; children: string }) {
   return (
-    <motion.h2
-      id={id}
-      variants={settle}
-      initial="hidden"
-      whileInView="shown"
-      viewport={inView}
-      className="scroll-mt-24"
-    >
+    <h2 id={id} className="scroll-mt-24">
       {children}
-    </motion.h2>
+    </h2>
   )
 }
 
 function Requirements() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="requirements">Requirements</H>
       <ul>
         <li>
@@ -157,8 +146,9 @@ function Requirements() {
         </li>
         <li>
           <strong>Both devices on the same Wi-Fi network</strong> for pairing and everyday use.
-          There is no cloud relay. If Wi-Fi drops, notifications, calls and messages carry on over
-          Bluetooth.
+          There is no cloud relay. If you turn on
+          Bluetooth fallback in the app's settings, notifications, calls and messages carry on when
+          Wi-Fi drops.
         </li>
       </ul>
       <p>
@@ -167,13 +157,13 @@ function Requirements() {
         you don't have it (about 5 MB), so the optional extras are ready. Everything else works
         without it.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function InstallMac() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="install-mac">Install on the Mac</H>
       <Step n="1">
         Download <a href={RELEASE.dmg}>DroidDock.dmg</a>, open it, and drag <strong>DroidDock.app</strong> into Applications.
@@ -193,13 +183,13 @@ function InstallMac() {
         whole reason for the extra step. If neither way works, clear the quarantine flag instead:
       </Note>
       <Code>xattr -dr com.apple.quarantine /Applications/DroidDock.app</Code>
-    </motion.section>
+    </section>
   )
 }
 
 function InstallAndroid() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="install-android">Install on Android</H>
       <Step n="1">
         Download <code>DroidDock-Android.apk</code> from the same release and open it.
@@ -218,13 +208,13 @@ function InstallAndroid() {
         every build, and Android refuses to replace an APK with one signed by a different
         certificate. From v2.0.0 the APK is signed with a stable release key and updates in place.
       </Note>
-    </motion.section>
+    </section>
   )
 }
 
 function Permissions() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="permissions">Android permissions</H>
       <p>
         DroidDock asks for a lot, and it's worth knowing why. Every row below buys exactly one
@@ -237,13 +227,13 @@ function Permissions() {
         <strong>Settings → Apps → DroidDock → ⋮ → Allow restricted settings</strong> first, then
         enable it under <strong>Settings → Accessibility → Installed apps</strong>.
       </Note>
-    </motion.section>
+    </section>
   )
 }
 
 function Pairing() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="pairing">Pairing</H>
       <Step n="1">Put the Mac and the phone on the same Wi-Fi network.</Step>
       <Step n="2">
@@ -264,16 +254,15 @@ function Pairing() {
       </p>
       <p>
         Reconnection has three routes: the remembered IP, a link-quality probe, and mDNS
-        discovery. Full detail on the wire format is on the{' '}
-        <a href={home('protocol')}>How it works</a> section of the overview.
+        discovery.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function ClipboardDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="clipboard">Clipboard</H>
       <p>
         Mac → phone is automatic. Phone → Mac has an <strong>Auto / Manual</strong> toggle: Auto
@@ -289,13 +278,13 @@ function ClipboardDoc() {
         Clipboard history is kept in memory only and capped. It is never written to disk, because
         a persisted clipboard log is a plaintext record of every password and OTP you've copied.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function FilesDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="files">Files &amp; photos</H>
       <ul>
         <li>Drag a file onto the Mac window and it lands on the phone.</li>
@@ -312,13 +301,13 @@ function FilesDoc() {
         Transfers show live progress with speed and percentage on both ends, and the Android Files
         tab keeps a recent-transfers history with file-type badges and direction.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function AlertsDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="alerts">Notifications, messages and calls</H>
       <p>To get phone notifications on the Mac as native alerts:</p>
       <Step n="1">Open DroidDock on both devices and connect.</Step>
@@ -334,13 +323,13 @@ function AlertsDoc() {
         a two-pane chat on the Mac with search and a live-syncing composer. Incoming calls appear
         with caller ID, and you can place, answer, decline and hang up calls from the Mac.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function MirroringDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="mirroring">Screen mirror &amp; camera</H>
       <p>
         Open the Mirror tab on the Mac and pick <strong>Screen</strong> or{' '}
@@ -368,13 +357,13 @@ function MirroringDoc() {
         DroidDock choice. Auto Mirror removes the notification tap and reuses the projection
         across reconnects, but the system dialog itself can't be removed.
       </Note>
-    </motion.section>
+    </section>
   )
 }
 
 function ReverseDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="reverse">Controlling the Mac from the phone</H>
       <p>
         Off unless you enable remote control. Once on, the phone's home screen shows the Mac's
@@ -386,13 +375,13 @@ function ReverseDoc() {
         You can lock the Mac from the phone but not unlock it, and you can lock the phone from the
         Mac but not unlock it — Android exposes no API for the latter.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function UpdatingDoc() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="updating">Updating</H>
       <p>
         Both apps check GitHub for new versions and update in place. The Mac app only installs an
@@ -408,7 +397,7 @@ function UpdatingDoc() {
         Reinstalling the Android APK switches the accessibility service off again, so re-enable it
         after every Android update.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
@@ -453,18 +442,17 @@ const FAULTS = [
 
 function Troubleshooting() {
   return (
-    <motion.section variants={stagger(0, 0.05)} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="troubleshooting">Troubleshooting</H>
       <div className="not-prose mt-6 space-y-px">
         {FAULTS.map((f) => (
-          <motion.details
+          <details
             key={f.q}
-            variants={settle}
             className="group border-t border-line-2 py-4 last:border-b"
           >
             <summary className="flex cursor-pointer list-none items-start gap-3 text-[1rem] font-semibold text-fg [&::-webkit-details-marker]:hidden">
               <span
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-line-2 transition-colors group-open:bg-amber"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-line-2 transition-colors group-open:bg-brand"
                 aria-hidden="true"
               />
               {f.q}
@@ -472,16 +460,16 @@ function Troubleshooting() {
             <p className="mt-2.5 pl-[1.125rem] text-[0.9375rem] leading-relaxed text-fg-3">
               {f.a}
             </p>
-          </motion.details>
+          </details>
         ))}
       </div>
-    </motion.section>
+    </section>
   )
 }
 
 function Uninstall() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="uninstall">Uninstalling</H>
       <p>
         On the Mac, drag <strong>DroidDock.app</strong> to the Trash, then remove its row from{' '}
@@ -492,13 +480,13 @@ function Uninstall() {
         On the phone, uninstall as normal. There is no account to delete and no server-side data,
         because there is no server — see <a href="../privacy/">Privacy</a>.
       </p>
-    </motion.section>
+    </section>
   )
 }
 
 function FromSource() {
   return (
-    <motion.section variants={stagger()} initial="hidden" whileInView="shown" viewport={inView}>
+    <section>
       <H id="source">Building from source</H>
       <p>
         The Mac app needs the Xcode 16 command-line tools and{' '}
@@ -515,6 +503,6 @@ cd droiddock-android
         The first build compiles the whole Rust dependency tree and takes a few minutes; later
         builds are incremental.
       </p>
-    </motion.section>
+    </section>
   )
 }

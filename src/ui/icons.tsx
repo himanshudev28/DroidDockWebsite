@@ -33,13 +33,6 @@ export const GithubIcon = ({ className, size = 16 }: P) => (
   </svg>
 )
 
-export const ArrowIcon = ({ className, size = 16 }: P) => (
-  <svg {...base(size)} className={className}>
-    <path d="M4 12h15" />
-    <path d="m13 6 6 6-6 6" />
-  </svg>
-)
-
 export const AndroidIcon = ({ className, size = 16 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
     <path d="M6.7 9.3h10.6a.7.7 0 0 1 .7.7v6.6a1.7 1.7 0 0 1-1.7 1.7h-.4v2.2a1.4 1.4 0 1 1-2.8 0v-2.2h-2.2v2.2a1.4 1.4 0 1 1-2.8 0v-2.2h-.4A1.7 1.7 0 0 1 6 16.6V10a.7.7 0 0 1 .7-.7ZM4.4 10a1.4 1.4 0 0 1 1.4 1.4v3.9a1.4 1.4 0 0 1-2.8 0v-3.9A1.4 1.4 0 0 1 4.4 10Zm15.2 0a1.4 1.4 0 0 1 1.4 1.4v3.9a1.4 1.4 0 0 1-2.8 0v-3.9a1.4 1.4 0 0 1 1.4-1.4ZM8.9 3.2l.85 1.53a6.3 6.3 0 0 1 4.5 0l.85-1.53a.35.35 0 1 1 .61.34l-.84 1.5A5.4 5.4 0 0 1 17.7 8.4H6.3a5.4 5.4 0 0 1 2.83-3.36l-.84-1.5a.35.35 0 1 1 .61-.34ZM9.4 6.5a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Zm5.2 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Z" />

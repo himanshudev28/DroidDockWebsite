@@ -10,13 +10,13 @@ export function PrivacyPage() {
   return (
     <Shell>
       <PageIntro
-        kicker="Privacy"
+       
         title="There is no server to send anything to."
         lede="DroidDock is two apps that talk to each other over your own Wi-Fi. No account, no backend, no telemetry. This page says exactly what that does and doesn't cover."
         meta={<p className="readout text-fg-4">Last updated {UPDATED}</p>}
       />
 
-      <Section pad="lg" rule={false}>
+      <Section>
         <Container>
           <div className="prose-doc min-w-0 max-w-none lg:max-w-[68ch]">
             <h2>The apps</h2>

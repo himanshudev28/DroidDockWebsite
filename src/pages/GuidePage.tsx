@@ -74,7 +74,8 @@ export const GUIDES = {
         <p>
           Check both switches above: the phone's Notification access and the Mac's Allow
           Notifications. If it stops when the phone's screen turns off, it is the battery setting.
-          When Wi-Fi drops, notifications keep arriving over Bluetooth.
+          To keep notifications coming when
+          Wi-Fi drops, turn on <strong>Bluetooth fallback</strong> in the app's settings.
         </p>
       </>
     ),
@@ -167,8 +168,8 @@ export function GuidePage({ id }: { id: keyof typeof GUIDES }) {
   const g = GUIDES[id]
   return (
     <Shell>
-      <PageIntro kicker="Guide" title={g.title} lede={g.lede} />
-      <Section pad="lg" rule={false}>
+      <PageIntro title={g.title} lede={g.lede} />
+      <Section>
         <Container>
           <div className="prose-doc min-w-0 max-w-none lg:max-w-[68ch]">
             {g.body}

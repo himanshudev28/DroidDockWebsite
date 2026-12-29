@@ -16,15 +16,12 @@ export const RELEASE = {
   upi: '9120741461@ybl',
 } as const
 
-/** The "what it doesn't need" strip. Each of these is a real prerequisite
- *  of every other Android-on-Mac workflow, and none of them apply here —
- *  paired with what DroidDock uses in its place. */
+/** What the core features don't need. The optional ADB extras are in SCOPE. */
 export const NOT_NEEDED = [
-  { term: 'adb devices', instead: 'the same Wi-Fi link everything else uses' },
-  { term: 'scrcpy', instead: 'the phone encodes its own screen, the Mac decodes it in hardware' },
-  { term: 'Developer Options', instead: 'a QR scan, once' },
-  { term: 'USB debugging', instead: 'Wi-Fi, with Bluetooth as the fallback' },
-  { term: 'a cloud account', instead: 'a pairing token that never leaves your network' },
+  { term: 'No cable', instead: 'It runs on the Wi-Fi you already have.' },
+  { term: 'No scrcpy', instead: 'The phone sends its own screen and the Mac shows it.' },
+  { term: 'No Developer Options', instead: 'You scan one QR code, once.' },
+  { term: 'No account', instead: 'There is nothing to sign up for.' },
 ] as const
 
 export type FeatureGroup = {
@@ -43,7 +40,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Clipboard',
         detail:
-          'Mac → phone automatically; phone → Mac on auto or manual. Reads copied text from accessibility events, so it works on Android 13+ and One UI where background clipboard reads are blocked. Images cross too: automatic from the Mac, on request from the phone.',
+          'Mac to phone is automatic; phone to Mac is automatic or manual, your choice. Works on Android 13+ and One UI, which block normal clipboard access. Images cross too: automatically from the Mac, on request from the phone.',
       },
       {
         name: 'Notifications',
@@ -53,7 +50,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Messages',
         detail:
-          'Two-pane SMS chat — conversation list with avatar initials, search, day dividers, composer. Threads sync live.',
+          'A two-pane SMS chat with search. Conversations stay in sync as you write.',
       },
       {
         name: 'Contacts',
@@ -70,7 +67,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Clipboard history',
         detail:
-          "This session's clips, both directions. Memory-only and capped on purpose — persisting it would be a plaintext log of passwords and OTPs.",
+          "What you copied this session, from both devices. Kept in memory only, because a saved file would be a list of your passwords and codes.",
       },
     ],
   },
@@ -107,12 +104,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Screen mirror',
         detail:
-          'MediaProjection + H.264 on the phone, hardware decoding on the Mac. Pops out into a phone-shaped always-on-top window. Save stills or record to MP4.',
+          'The phone’s screen in a phone-shaped window that stays on top of your work. Save stills or record to MP4.',
       },
       {
-        name: 'Input injection',
+        name: 'Control from the Mac',
         detail:
-          'Tap, swipe, scroll, type and use the nav bar from your Mac, injected back through the accessibility service.',
+          'Tap, swipe, scroll, type and use the nav bar with your mouse and keyboard. Uses the accessibility service on the phone.',
       },
       {
         name: 'Phone camera',
@@ -130,7 +127,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Apps grid',
         detail:
-          'Every launchable app with its real icon and prefix-ranked search. Launch it on the phone, or in its own Mac window (the window option uses ADB and scrcpy).',
+          'Every app on the phone, with its real icon and search. Launch it on the phone, or in its own Mac window (the window option uses ADB and scrcpy).',
       },
     ],
   },
@@ -142,12 +139,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'QR pairing',
         detail:
-          'A custom scan screen with amber corner brackets, or manual IP and token entry if the camera is being difficult.',
+          'Scan the code on the Mac with your phone, or type the IP and token by hand if the camera is being difficult.',
       },
       {
         name: 'Bluetooth fallback',
         detail:
-          'When Wi-Fi drops, notifications, calls and messages keep arriving over Bluetooth LE. The link moves back when Wi-Fi returns.',
+          'Optional and off by default. Turn it on and notifications, calls and messages keep arriving over Bluetooth LE when Wi-Fi drops.',
       },
       {
         name: 'Encrypted link',
@@ -157,7 +154,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         name: 'Reconnect',
         detail:
-          'Auto-reconnect, a link-quality probe, and mDNS discovery as a third fallback.',
+          'The two find each other again on their own when they’re back on the same network.',
       },
       {
         name: 'Device management',
@@ -165,7 +162,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       },
       {
         name: 'Pause',
-        detail: 'Stop reconnect attempts for 1 hour, 8 hours, or until you resume — without unpairing.',
+        detail: 'Stop reconnecting for 1 hour, 8 hours or until you resume, without unpairing.',
       },
       {
         name: 'Quick Settings tiles',
@@ -225,7 +222,7 @@ export const SCOPE = [
   },
   {
     title: 'One copy at a time',
-    body: `Two instances compete for port ${RELEASE.port} and the loser can never accept a phone. The app tells you instead of looking healthy and doing nothing.`,
+    body: `Two copies of the Mac app can't run together, because both need port ${RELEASE.port}. The app tells you if that happens.`,
   },
   {
     title: 'Android asks before every screen capture',

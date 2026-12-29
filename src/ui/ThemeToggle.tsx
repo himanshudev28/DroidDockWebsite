@@ -43,7 +43,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <div
       role="radiogroup"
       aria-label="Colour theme"
-      className={`flex items-center gap-0.5 rounded-md border border-line-2 p-0.5 ${className}`}
+      className={`flex items-center gap-0.5 rounded-full border border-line-2 p-0.5 ${className}`}
     >
       {OPTIONS.map((o) => {
         const active = theme === o.value
@@ -56,14 +56,14 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
             aria-label={o.label}
             title={o.label}
             onClick={() => setTheme(o.value)}
-            data-cursor="tight"
-            className="relative flex h-7 w-7 items-center justify-center rounded transition-colors duration-200"
-            style={{ color: active ? 'var(--color-on-amber)' : 'var(--color-fg-3)' }}
+           
+            className="relative flex h-7 w-7 items-center justify-center rounded-full transition-colors duration-200"
+            style={{ color: active ? 'var(--color-on-brand)' : 'var(--color-fg-3)' }}
           >
             {active && (
               <motion.span
                 layoutId="theme-rocker"
-                className="absolute inset-0 rounded bg-amber"
+                className="absolute inset-0 rounded-full bg-brand"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}
