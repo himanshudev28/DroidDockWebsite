@@ -26,7 +26,7 @@ export function Heading({ title, lede, className = '' }: {
   className?: string
 }) {
   return (
-    <div className={className}>
+    <div data-reveal="" className={className}>
       <h2 className="display text-[clamp(2.25rem,5vw,4rem)]">{title}</h2>
       {lede && <p className="measure mt-5 text-[1.125rem] text-fg-2">{lede}</p>}
     </div>
@@ -48,7 +48,7 @@ export function Button({ href, children, variant = 'solid', icon, className = ''
   return (
     <a
       href={href}
-      className={`inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-6 py-3 font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${skin} ${className}`}
+      className={`inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-6 py-3 font-semibold transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgb(20_14_90/0.7)] active:translate-y-0 active:scale-[0.98] ${skin} ${className}`}
     >
       {icon}
       {children}

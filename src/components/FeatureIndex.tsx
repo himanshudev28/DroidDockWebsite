@@ -8,7 +8,7 @@ export function FeatureIndex() {
         <Heading title="Everything it does" lede="All of this is in the version you download today." />
         <div className="mt-[clamp(2rem,4vw,3rem)] border-b-2 border-line">
           {FEATURE_GROUPS.map((group, i) => (
-            <details key={group.id} open={i === 0} className="group border-t-2 border-line">
+            <details data-reveal="" key={group.id} open={i === 0} className="group border-t-2 border-line">
               <summary className="flex cursor-pointer list-none items-center gap-5 py-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="display text-[clamp(1.75rem,3.4vw,2.5rem)] group-hover:text-brand-ink">{group.title}</h3>
                 <span className="hidden sm:block">{group.note}</span>

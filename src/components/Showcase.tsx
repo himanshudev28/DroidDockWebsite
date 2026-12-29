@@ -1,6 +1,7 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useMedia } from '../lib/motion'
 import { MacShot } from '../ui/Shot'
-import { Container, Heading, Section } from '../ui/primitives'
+import { Container, Heading } from '../ui/primitives'
 
 const VIEWS = [
   {
@@ -30,27 +31,57 @@ const VIEWS = [
   },
 ] as const
 
+// Same condition as .pin-track in index.css.
+const PINNED = '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)'
+
 export function Showcase() {
+  const track = useRef<HTMLElement>(null)
+  const pinned = useMedia(PINNED)
   const [active, setActive] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const view = VIEWS[active]
 
+  // While pinned, the scroll position is the only source of truth.
+  useEffect(() => {
+    if (!pinned) return
+    const read = () => {
+      const r = track.current?.getBoundingClientRect()
+      if (!r) return
+      const p = -r.top / (r.height - window.innerHeight)
+      setActive(Math.min(VIEWS.length - 1, Math.max(0, Math.floor(p * VIEWS.length))))
+    }
+    read()
+    window.addEventListener('scroll', read, { passive: true })
+    return () => window.removeEventListener('scroll', read)
+  }, [pinned])
+
+  const show = (i: number) => {
+    const el = track.current
+    if (!pinned || !el) return setActive(i)
+    const run = el.offsetHeight - window.innerHeight
+    const top = el.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: top + (run * (i + 0.5)) / VIEWS.length })
+  }
+
   const onKeyDown = (e: KeyboardEvent) => {
     const last = VIEWS.length - 1
+    // From the focused tab: while pinned, `active` trails the smooth scroll.
+    const from = tabs.current.indexOf(document.activeElement as HTMLButtonElement)
     const next =
-      e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (active === last ? 0 : active + 1)
-      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (active === 0 ? last : active - 1)
+      e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (from === last ? 0 : from + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (from <= 0 ? last : from - 1)
       : e.key === 'Home' ? 0
       : e.key === 'End' ? last
       : null
     if (next === null) return
     e.preventDefault()
-    setActive(next)
-    tabs.current[next]?.focus()
+    show(next)
+    tabs.current[next]?.focus({ preventScroll: true })
   }
 
   return (
-    <Section id="app">
+    <section id="app" ref={track} className="pin-track relative max-lg:py-[clamp(4rem,9vw,8rem)]">
+      <div className="pin-stage">
       <Container>
         <Heading title="Leave the phone where it is." />
         <div className="mt-[clamp(2rem,4vw,3.5rem)] grid items-center gap-x-12 gap-y-6 lg:grid-cols-12">
@@ -71,9 +102,9 @@ export function Showcase() {
                   aria-selected={i === active}
                   aria-controls="view-panel"
                   tabIndex={i === active ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  className={`display cursor-pointer py-1 text-left text-[clamp(1.5rem,3.4vw,2.75rem)] transition-colors duration-200 ${
-                    i === active ? '!text-brand-ink' : '!text-fg-4 hover:!text-fg'
+                  onClick={() => show(i)}
+                  className={`display cursor-pointer py-1 text-left text-[clamp(1.5rem,3.4vw,2.75rem)] origin-left transition-[color,transform] duration-300 ${
+                    i === active ? '!text-brand-ink lg:scale-110' : '!text-fg-4 hover:!text-fg'
                   }`}
                 >
                   {v.tab}
@@ -82,14 +113,14 @@ export function Showcase() {
             </div>
           </div>
 
-          <div role="tabpanel" id="view-panel" aria-labelledby={`view-tab-${view.id}`} tabIndex={0} className="min-w-0 lg:col-span-8">
+          <div role="tabpanel" id="view-panel" aria-labelledby={`view-tab-${view.id}`} tabIndex={0} className="pin-shot min-w-0 lg:col-span-8">
             <div className="field rounded-[clamp(14px,2.4vw,32px)] p-[clamp(0.75rem,3vw,2.5rem)]">
-              <div className="pane relative rounded-[clamp(8px,1.4vw,18px)] p-[clamp(3px,0.5vw,7px)]">
+              <div className="pane relative overflow-hidden rounded-[clamp(8px,1.4vw,18px)] p-[clamp(3px,0.5vw,7px)]">
                 {VIEWS.map((v, i) => (
                   <div
                     key={v.id}
                     aria-hidden={i !== active}
-                    className={`transition-opacity duration-300 ${i === 0 ? '' : 'absolute inset-0 p-[inherit]'} ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                    className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${i === 0 ? '' : 'absolute inset-0 p-[inherit]'} ${i === active ? 'opacity-100' : i < active ? '-translate-y-8 opacity-0' : 'translate-y-8 opacity-0'}`}
                   >
                     <MacShot file={v.file} alt={v.alt} sizes="(min-width: 1024px) 740px, 88vw" />
                   </div>
@@ -104,6 +135,7 @@ export function Showcase() {
           </div>
         </div>
       </Container>
-    </Section>
+      </div>
+    </section>
   )
 }

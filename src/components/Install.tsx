@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { INSTALL_STEPS, RELEASE } from '../lib/content'
 import { AndroidIcon, AppleIcon } from '../ui/icons'
 import { Button, Container, Heading, Section } from '../ui/primitives'
@@ -10,7 +10,7 @@ export function Install() {
         <Heading title="Set up in three steps" />
         <ol className="m-0 mt-[clamp(2rem,4vw,3.5rem)] grid list-none gap-x-12 gap-y-12 p-0 lg:grid-cols-3">
           {INSTALL_STEPS.map((step, i) => (
-            <li key={step.title} className="flex min-w-0 flex-col items-start">
+            <li key={step.title} data-reveal="" style={{ '--i': i } as CSSProperties} className="flex min-w-0 flex-col items-start">
               <span className="display text-[3rem] !text-brand-ink" aria-hidden="true">{i + 1}</span>
               <h3 className="display mt-2 text-[1.625rem]">{step.title}</h3>
               <p className="mt-3">{step.body}</p>

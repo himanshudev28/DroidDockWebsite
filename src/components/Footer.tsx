@@ -29,10 +29,10 @@ const COLUMNS = [
 export function Footer() {
   return (
     <>
-      <div className="field">
+      <div className="field" data-ground="field">
         <Container className="on-field py-[clamp(4rem,9vw,8rem)] text-center">
-          <LogoMark size={120} className="mx-auto" />
-          <h2 className="display mt-6 text-[clamp(2.75rem,7vw,5.5rem)]">Put the phone down.</h2>
+          <div data-reveal=""><LogoMark size={120} className="mx-auto" /></div>
+          <h2 data-reveal="" className="display mt-6 text-[clamp(2.75rem,7vw,5.5rem)]">Put the phone down.</h2>
           <p className="mx-auto mt-5 max-w-[44ch] text-[1.125rem]">
             Pair once and the two find each other whenever they're on the same Wi-Fi. Free and open
             source.

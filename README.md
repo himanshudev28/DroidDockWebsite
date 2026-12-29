@@ -110,6 +110,18 @@ persists to `localStorage`. Tokens are in [`src/index.css`](src/index.css).
 re-points the same colour names, so buttons, links and text invert without their
 own variants.
 
+## Motion and glass
+
+- **Nav:** a liquid glass bar (`.glass`). It swaps between the violet and page
+  versions using the `data-ground="field"` / `"page"` attributes on whatever is
+  behind it. [`LiquidLens.tsx`](src/ui/LiquidLens.tsx) bends the background at the
+  rim in Chromium; other browsers get plain blurred glass.
+- **Reveals:** add `data-reveal=""` to an element. The HTML ships visible and only
+  content still below the fold is hidden by script, so nothing is lost to crawlers.
+- **Features** stay pinned while the scroll changes the tab. The media query is in
+  both `index.css` (`.pin-track`) and `Showcase.tsx` (`PINNED`); keep them the same.
+- Scroll and pointer motion is off under `prefers-reduced-motion`. The glass stays.
+
 ## Media
 
 App screenshots live in `public/shots` as WebP (Mac at 1144 and 2288 px wide,

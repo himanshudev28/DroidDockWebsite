@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { REDUCED } from '../lib/motion'
 import { Container, Heading, Section } from '../ui/primitives'
 
 type Clip = { id: number; text: string }
@@ -16,12 +17,55 @@ export function Clipboard() {
   const [draft, setDraft] = useState('')
   const [clips, setClips] = useState<Clip[]>(SEED)
   const seq = useRef(1)
+  const demo = useRef<HTMLDivElement>(null)
+  const typing = useRef(0)
+  const [live, setLive] = useState(false)
 
   const send = (text: string) => {
     const value = text.trim()
     if (!value) return
     setDraft('')
     setClips((c) => [{ id: seq.current++, text: value }, ...c].slice(0, 4))
+  }
+
+  const seen = useRef(false)
+  const stop = () => {
+    window.clearInterval(typing.current)
+    typing.current = 0
+  }
+
+  // Types one line by itself the first time it is seen, unless the visitor
+  // gets there first.
+  useEffect(() => {
+    const el = demo.current
+    if (!el || window.matchMedia(REDUCED).matches) return
+    const line = 'Landing at 7, see you there'
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      if (seen.current) return
+      let n = 0
+      typing.current = window.setInterval(() => {
+        setDraft(line.slice(0, ++n))
+        if (n >= line.length) stop()
+      }, 55)
+    }, { threshold: 0.6 })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      stop()
+    }
+  }, [])
+
+  // The visitor's own text never mixes with the demo's half-typed line, and
+  // screen readers only hear about clips the visitor sent.
+  const takeOver = () => {
+    if (typing.current) {
+      stop()
+      setDraft('')
+    }
+    seen.current = true
+    setLive(true)
   }
 
   // Auto sends shortly after typing stops, standing in for "on copy".
@@ -47,19 +91,19 @@ export function Clipboard() {
             </p>
           </div>
 
-          <div className="field min-w-0 rounded-[clamp(18px,2.4vw,32px)] p-[clamp(1.25rem,3vw,2.5rem)] lg:col-span-7">
+          <div ref={demo} onPointerDown={takeOver} onFocus={takeOver} className="field min-w-0 rounded-[clamp(18px,2.4vw,32px)] p-[clamp(1.25rem,3vw,2.5rem)] lg:col-span-7">
             <div className="rounded-2xl bg-panel p-5 shadow-[0_30px_60px_-30px_rgb(20_14_90/0.6)] sm:mr-[18%] sm:pb-14">
               <p className="font-semibold text-fg">On your Mac</p>
-              <ul className="m-0 mt-3 min-h-[13rem] list-none space-y-2 p-0" aria-live="polite">
+              <ul className="m-0 mt-3 min-h-[13rem] list-none space-y-2 p-0" aria-live={live ? 'polite' : 'off'}>
                 <AnimatePresence initial={false}>
                   {clips.map((c) => (
                     <motion.li
                       key={c.id}
                       layout
-                      initial={{ opacity: 0, y: 40 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0, x: 90, y: 190, scale: 0.8 }}
+                      animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ type: 'spring', stiffness: 170, damping: 22 }}
                       className="truncate rounded-xl bg-panel-2 px-4 py-2.5 text-[1rem] text-fg"
                     >
                       {c.text}

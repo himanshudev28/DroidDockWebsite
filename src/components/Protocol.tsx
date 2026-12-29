@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { NOT_NEEDED } from '../lib/content'
 import { ROUTES } from '../lib/paths'
 import { Container, Heading, Section } from '../ui/primitives'
@@ -25,8 +26,8 @@ export function Protocol() {
             </p>
           </div>
           <dl className="self-center">
-            {NOT_NEEDED.map((n) => (
-              <div key={n.term} className="grid gap-x-6 border-b border-line py-4 last:border-b-0 sm:grid-cols-[13rem_1fr]">
+            {NOT_NEEDED.map((n, i) => (
+              <div key={n.term} data-reveal="" style={{ '--i': i } as CSSProperties} className="grid gap-x-6 border-b border-line py-4 last:border-b-0 sm:grid-cols-[13rem_1fr]">
                 <dt className="font-semibold text-fg">{n.term}</dt>
                 <dd>{n.instead}</dd>
               </div>

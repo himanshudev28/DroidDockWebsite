@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
+import { useFieldGlow, useReveals } from './lib/motion'
 
 /**
  * Everything every page shares. `reducedMotion="user"` strips transform
@@ -10,6 +11,8 @@ import { Nav } from './components/Nav'
  * because it has no effect on JS-driven animation.
  */
 export function Shell({ children }: { children: ReactNode }) {
+  useReveals()
+  useFieldGlow()
   return (
     <MotionConfig reducedMotion="user">
       <Nav />
