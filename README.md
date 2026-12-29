@@ -43,6 +43,15 @@ screenshots. Every claim on the page is checked against the shipping app.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    V["Visitor"] --> SITE["Static Marketing & Docs Site"]
+    SITE --> DL["GitHub Releases (MacDroid App)"]
+    SITE --> GH["GitHub Pages (Deploy Pipeline)"]
+```
+
 ## Quick start
 
 ```bash
@@ -75,7 +84,8 @@ host without a rewrite rule.
 > `rollupOptions.input` in [`vite.config.ts`](vite.config.ts) *and* the page list in
 > [`src/prerender.tsx`](src/prerender.tsx), which renders each page to HTML at build time.
 
-## Deploying
+<details>
+<summary><b>Deploying guide</b></summary>
 
 Every push to `main` builds and publishes to GitHub Pages via
 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
@@ -101,7 +111,11 @@ ship broken image and video `src`s.
 > The workflow passes `BASE_PATH` from the repository name, so renaming the
 > repo moves the deploy without a code change.
 
-## Theming
+</details>
+
+
+<details>
+<summary><b>Theming, motion, media & fonts</b></summary>
 
 The site follows the OS unless the visitor picks a theme in the nav, which
 persists to `localStorage`. Tokens are in [`src/index.css`](src/index.css).
@@ -109,6 +123,9 @@ persists to `localStorage`. Tokens are in [`src/index.css`](src/index.css).
 `.field` is the violet ground. Put `.on-field` on whatever sits on top: it
 re-points the same colour names, so buttons, links and text invert without their
 own variants.
+
+</details>
+
 
 ## Motion and glass
 
@@ -141,7 +158,8 @@ Every release fact lives in one file:
 serve the newest release. Bump `RELEASE.version` once the text has been checked
 against it.
 
-## Structure
+<details>
+<summary><b>Directory structure</b></summary>
 
 | Path | What |
 |---|---|
@@ -151,6 +169,9 @@ against it.
 | [`src/lib/paths.ts`](src/lib/paths.ts) | Base-aware URLs for links and public assets |
 | [`src/ui/`](src/ui) | Buttons, sections, screenshots, logo, icons, theme switch |
 | [`src/components/`](src/components) | One file per home page section |
+
+</details>
+
 
 ## Licence
 
